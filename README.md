@@ -1,38 +1,15 @@
 # Timezone Overlap
 
-A no-dependency meeting planner that finds shared weekday working hours across two to four time zones. It uses the browser's IANA time-zone database, so offsets are recalculated for the date instead of assuming that a city is always a fixed number of hours ahead.
+[Open app](https://tz-overlap.pages.dev/) · [Download ZIP](https://github.com/zinxblaze/tz-overlap/archive/refs/heads/main.zip)
 
-**[Open the planner](https://tz-overlap.pages.dev/)**
+Find a meeting time that falls inside everyone's working day.
 
-**[Download the offline ZIP](https://github.com/zinxblaze/tz-overlap/archive/refs/heads/main.zip)** · Extract the entire ZIP, then open `index.html` in your browser. Keep the files together. No installation is required.
+1. Pick a date in the first person's time zone.
+2. Add two to four people and set each person's local working hours.
+3. Read the shared windows in everyone's local time. A colleague across the date line may see a different date.
 
-## Run locally
+The planner checks 15-minute slots and accounts for daylight saving time. It assumes Monday to Friday and same-day shifts. Holidays, lunch breaks and personal calendars are outside its scope.
 
-Open `index.html` in a current browser. No build step, backend, account, analytics, or external script is needed.
+**Offline** · Extract the ZIP and open `index.html`. Keep the folder intact.
 
-## How it works
-
-- Set a reference date in the first participant's time zone.
-- Add two to four IANA time zones and local work-hour windows.
-- The planner scans the selected local date in 15-minute UTC increments, then checks each participant's local weekday and working hours at every slot.
-- Each suggested window is displayed in all participants' local times.
-
-The calculation respects daylight-saving transitions using the browser's `Intl.DateTimeFormat` implementation. It also allows time zones with half-hour and quarter-hour offsets.
-
-## Deliberate limits
-
-The planner assumes a Monday–Friday work week. It does not import personal calendars, know public holidays, model lunch breaks, or support overnight shifts. Work-hour boundaries must be on 15-minute increments. The selected date is interpreted in the first participant's time zone; other participants may see the previous or following local date for a given instant.
-
-## Development
-
-Requires Node.js 18 or newer.
-
-```sh
-npm test
-```
-
-Tests cover daylight-saving offset differences, weekend boundaries, invalid time-zone IDs, real calendar dates, and work-hour validation.
-
-## License
-
-MIT. See [LICENSE](LICENSE).
+**Tests** · `npm test` with Node.js 18+ · [MIT license](LICENSE)
