@@ -4,6 +4,8 @@ A no-dependency meeting planner that finds shared weekday working hours across t
 
 **[Open the planner](https://tz-overlap.pages.dev/)**
 
+**[Download the offline ZIP](https://github.com/zinxblaze/tz-overlap/archive/refs/heads/main.zip)** · Extract the entire ZIP, then open `index.html` in your browser. Keep the files together. No installation is required.
+
 ## Run locally
 
 Open `index.html` in a current browser. No build step, backend, account, analytics, or external script is needed.
